@@ -48,3 +48,42 @@ export interface ContentInsight {
   trend: "up" | "down" | "stable";
   recommendation: string;
 }
+
+// --- News Aggregator ---
+
+export interface NewsArticle {
+  id: string;
+  title: string;
+  url: string;
+  source: "hackernews" | "reddit";
+  subreddit?: string;
+  score: number;
+  fetchedAt: string;
+}
+
+export interface GeneratedPost {
+  id: string;
+  article: NewsArticle;
+  linkedInContent: string;
+  generatedAt: string;
+  publishedToDoc: boolean;
+}
+
+export interface AggregatorRun {
+  id: string;
+  startedAt: string;
+  completedAt?: string;
+  articlesFound: number;
+  postsGenerated: number;
+  publishedToDoc: boolean;
+  error?: string;
+}
+
+export interface AggregatorState {
+  lastRunAt: string | null;
+  nextRunAt: string | null;
+  isRunning: boolean;
+  recentPosts: GeneratedPost[];
+  runs: AggregatorRun[];
+  intervalHours: number;
+}

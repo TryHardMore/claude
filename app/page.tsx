@@ -6,7 +6,7 @@ import EngagementChart from "@/components/EngagementChart";
 import PlatformGrid from "@/components/PlatformGrid";
 import ContentTypeChart from "@/components/ContentTypeChart";
 import InsightCards from "@/components/InsightCards";
-import { BarChart2, Sparkles } from "lucide-react";
+import { BarChart2, Sparkles, Rss } from "lucide-react";
 
 export default function Dashboard() {
   const totals = getTotalMetrics();
@@ -25,7 +25,14 @@ export default function Dashboard() {
               <p className="text-xs text-gray-400 leading-none">Social Media Dashboard</p>
             </div>
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-3">
+            <a
+              href="/news"
+              className="flex items-center gap-1.5 text-xs font-medium text-violet-600 hover:text-violet-800 bg-violet-50 hover:bg-violet-100 px-3 py-1.5 rounded-full transition-colors"
+            >
+              <Rss size={12} />
+              AI News
+            </a>
             <span className="text-xs text-gray-400">Last synced: just now</span>
             <div className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
           </div>
