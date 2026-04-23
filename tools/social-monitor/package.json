@@ -1,0 +1,13 @@
+{
+  "name": "social-monitor",
+  "version": "1.0.0",
+  "description": "Track social media performance and get LinkedIn content recommendations",
+  "main": "index.js",
+  "type": "commonjs",
+  "bin": { "social-monitor": "./index.js" },
+  "scripts": { "start": "node index.js" },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.36.0",
+    "commander": "^12.0.0"
+  }
+}
