@@ -7,8 +7,9 @@ const os = require('os');
 const execAsync = promisify(exec);
 
 async function runCmd(cmd) {
-  const { stdout, stderr } = await execAsync(`NO_COLOR=1 ${cmd}`, {
+  const { stdout, stderr } = await execAsync(cmd, {
     maxBuffer: 50 * 1024 * 1024,
+    env: { ...process.env, NO_COLOR: '1' },
   });
   const raw = (stdout || '').trim();
   if (!raw) throw new Error(stderr || 'Empty response from monid');
